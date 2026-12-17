@@ -8,7 +8,7 @@ namespace Opencart\Admin\Controller\Extension\Web3e\Payment;
  */
 class Web3e extends \Opencart\System\Engine\Controller
 {
-    private string $route = 'extension/web3e/payment/web3e';
+    private string $route = 'extension/web3e/payment/web_3e';
 
     public function index(): void
     {
@@ -34,18 +34,18 @@ class Web3e extends \Opencart\System\Engine\Controller
         $data['back'] = $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=payment');
 
         $this->load->model('setting/setting');
-        $settings = $this->model_setting_setting->getSetting('payment_web3e');
+        $settings = $this->model_setting_setting->getSetting('payment_web_3e');
 
         foreach (['api_base', 'public_id', 'api_secret', 'webhook_secret', 'status', 'order_status_id'] as $field) {
-            $key = 'payment_web3e_' . $field;
+            $key = 'payment_web_3e_' . $field;
             $data[$key] = $settings[$key] ?? '';
         }
-        if ($data['payment_web3e_api_base'] === '') {
-            $data['payment_web3e_api_base'] = 'https://api.web3e.cc';
+        if ($data['payment_web_3e_api_base'] === '') {
+            $data['payment_web_3e_api_base'] = 'https://api.web3e.cc';
         }
 
         // IPN callback URL to paste into the Web3e dashboard.
-        $data['callback_url'] = $this->url->link('extension/web3e/payment/web3e.callback', '', true);
+        $data['callback_url'] = $this->url->link('extension/web3e/payment/web_3e.callback', '', true);
 
         $this->load->model('localisation/order_status');
         $data['order_statuses'] = $this->model_localisation_order_status->getOrderStatuses();
@@ -69,7 +69,7 @@ class Web3e extends \Opencart\System\Engine\Controller
 
         if (!$json) {
             $this->load->model('setting/setting');
-            $this->model_setting_setting->editSetting('payment_web3e', $this->request->post);
+            $this->model_setting_setting->editSetting('payment_web_3e', $this->request->post);
 
             $json['success'] = $this->language->get('text_success');
         }

@@ -2,7 +2,7 @@
     "name": "Web3e Crypto Payments (OpenCart 4.x)",
     "description": "Accept USDT and other crypto via the Web3e gateway — hosted checkout + signed IPN. For OpenCart 4.x only.",
     "code": "web3e",
-    "version": "4.0.0",
+    "version": "4.0.1",
     "author": "Web3e",
     "link": "https://web3e.cc"
 }

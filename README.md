@@ -31,8 +31,8 @@ download instead.
 
 ```
 extension/web3e/
-  admin/controller|language|view/…/payment/web3e.php     # settings
-  catalog/controller|language|view/…/payment/web3e.php   # confirm() + callback()
+  admin/controller|language|view/…/payment/web_3e.php     # settings
+  catalog/controller|language|view/…/payment/web_3e.php   # confirm() + callback()
   system/library/web3e/lib/…                             # bundled SDK
 install.json
 ```

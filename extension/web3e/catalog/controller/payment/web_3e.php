@@ -26,16 +26,16 @@ class Web3e extends \Opencart\System\Engine\Controller
 
     public function index(): string
     {
-        $this->load->language('extension/web3e/payment/web3e');
+        $this->load->language('extension/web3e/payment/web_3e');
 
-        $data['confirm'] = $this->url->link('extension/web3e/payment/web3e.confirm', '', true);
+        $data['confirm'] = $this->url->link('extension/web3e/payment/web_3e.confirm', '', true);
 
-        return $this->load->view('extension/web3e/payment/web3e', $data);
+        return $this->load->view('extension/web3e/payment/web_3e', $data);
     }
 
     public function confirm(): void
     {
-        $this->load->language('extension/web3e/payment/web3e');
+        $this->load->language('extension/web3e/payment/web_3e');
 
         $json = [];
 
@@ -51,13 +51,13 @@ class Web3e extends \Opencart\System\Engine\Controller
             if (!$order_info) {
                 $json['error'] = $this->language->get('error_order');
             } else {
-                $callback_url = $this->url->link('extension/web3e/payment/web3e.callback', '', true);
+                $callback_url = $this->url->link('extension/web3e/payment/web_3e.callback', '', true);
 
                 try {
                     $client = new Client(
-                        (string) $this->config->get('payment_web3e_public_id'),
-                        (string) $this->config->get('payment_web3e_api_secret'),
-                        (string) ($this->config->get('payment_web3e_api_base') ?: 'https://api.web3e.cc')
+                        (string) $this->config->get('payment_web_3e_public_id'),
+                        (string) $this->config->get('payment_web_3e_api_secret'),
+                        (string) ($this->config->get('payment_web_3e_api_base') ?: 'https://api.web3e.cc')
                     );
                     $invoice = $client->createInvoice(
                         [
@@ -102,7 +102,7 @@ class Web3e extends \Opencart\System\Engine\Controller
         $webhook_id = $_SERVER['HTTP_SM_WEBHOOK_ID'] ?? '';
         $signature = $_SERVER['HTTP_SM_WEBHOOK_SIGNATURE'] ?? '';
 
-        $verifier = new WebhookVerifier((string) $this->config->get('payment_web3e_webhook_secret'));
+        $verifier = new WebhookVerifier((string) $this->config->get('payment_web_3e_webhook_secret'));
         if (!$verifier->verify((string) $raw, $webhook_id, $signature)) {
             $this->response->addHeader($_SERVER['SERVER_PROTOCOL'] . ' 401 Unauthorized');
             $this->response->setOutput('invalid signature');
@@ -118,7 +118,7 @@ class Web3e extends \Opencart\System\Engine\Controller
             $this->load->model('checkout/order');
             $order_info = $this->model_checkout_order->getOrder((int) $order_id);
             // Idempotent: only promote an order that has not already reached the paid status.
-            $paid_status = (int) $this->config->get('payment_web3e_order_status_id');
+            $paid_status = (int) $this->config->get('payment_web_3e_order_status_id');
             if ($order_info && $paid_status && (int) $order_info['order_status_id'] !== $paid_status) {
                 $this->model_checkout_order->addHistory((int) $order_id, $paid_status, 'Web3e: crypto payment credited (' . ($payment['id'] ?? '') . ')', true);
             }
